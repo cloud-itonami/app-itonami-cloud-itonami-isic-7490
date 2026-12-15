@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-749-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic7490",
+  "ontologySha256": "4dd5b0e561c20fba8e79e2b09383a8d4538b2da2540fb08d69236f20aafb748f",
+  "ontologyMetadataSha256": "3500bddfabdaedf6d9f5c7cb961d9650f1346a364d6053abc0a23a2420324369",
+  "sdkTreeSha256": "1dd9b5b87b1d0849f538d55156d1c48dd61bfbaf3a6823dc1c9a0afac2954cbc",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "dafedf215862461c464bff7416c2b6627041b90462598eabfc06de0545af3468"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "4ae0339c2a957580a886763514cc274e5af2de7e48202d7611a7ce120b0d85bd"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "ae5157c6717636786a7003059f5016ce6ae6a5bfefbd0c5e52176e16891a4ebe"
+    },
+    {
+      "path": "sdk/ontology/actions/conductRegulatoryAssessment.ts",
+      "sha256": "b4ee714f4c3e7a3812d2d80222f1f7f666933faeacfc885ddec97d891559a16b"
+    },
+    {
+      "path": "sdk/ontology/actions/issueDeliverableAttestation.ts",
+      "sha256": "10d74833ae8bbe1d24610688bb51fd3b00b9122445e395ec9bce7426e1a4adba"
+    },
+    {
+      "path": "sdk/ontology/actions/registerOperatorProfile.ts",
+      "sha256": "c0f48d161f734ad9665a945308648e5635dda809c551c946e9e164f3804c6046"
+    },
+    {
+      "path": "sdk/ontology/actions/screenChainOfTitle.ts",
+      "sha256": "5912defad4f1f4bc22ff95f929a2a89ca7dc7932f659e93cd36dccf01a42f634"
+    },
+    {
+      "path": "sdk/ontology/actions/submitEngagementIntake.ts",
+      "sha256": "bcfa5dd101c7340792e58d603d17d8460fbadc210561c1a297999c44ceb56e34"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyProfessionalCredential.ts",
+      "sha256": "7ec4c21a4a3d68eface5611367c85a32d9c79d34437c060fd78d23303183b5a3"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "16ebd374e2e94127ca66355fedf6de9a711278e0fe3417f717e89b51e351c39e"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "6e10bcae8b5b25b76088873ab6be83f178d87ec4601367ee9b1a3464a24d268d"
+    },
+    {
+      "path": "sdk/ontology/objects/ChainOfTitleRecord.ts",
+      "sha256": "8bd913164ad27a6e2e2ecd750eff95b0967c6ed6d850bff5941175bd5c09a1ef"
+    },
+    {
+      "path": "sdk/ontology/objects/CredentialRecord.ts",
+      "sha256": "c137bf3cb7190fa2eedb6999aae57a38d7a67f7b9e9ece402ed133438c208711"
+    },
+    {
+      "path": "sdk/ontology/objects/DeliverableAttestation.ts",
+      "sha256": "dc3cd2914d53b7c5d7846b9c18752a8ee6fe01884fed80d345ce4734f75ff72e"
+    },
+    {
+      "path": "sdk/ontology/objects/EngagementIntake.ts",
+      "sha256": "467e07d50419d51795df00474398364389d31548fbb656596dfcbc4b22cd4bef"
+    },
+    {
+      "path": "sdk/ontology/objects/OperatorProfile.ts",
+      "sha256": "49f6ed57b323234ca1a90f3f719cc78e391bd021c49d8e6ea28e9445cd181f4e"
+    },
+    {
+      "path": "sdk/ontology/objects/RegulatoryAssessment.ts",
+      "sha256": "cfcf21bae2657cc84650cc9b5fe1b8e3f86f44c6accdb3875dca7703026b1263"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

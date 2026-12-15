@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-7490
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.professionaltechnicalservices.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-7490")
+  (:iri-base "https://itonami.cloud/ns/professional-technical-services#")
+
+  (class :professional-technical-services/EngagementIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:professional-technical-services/DomainGovernedArtifact])
+    (:primary-key :professional-technical-services/entityId)
+    (:required [:professional-technical-services/entityId :professional-technical-services/serviceCategory :professional-technical-services/jurisdictionCode :professional-technical-services/submittedAt :professional-technical-services/isActive])
+    (:invariant "An EngagementIntake must transition through intake → assessment → screening → attestation in strict order; no stage may be skipped.")
+    (:meaning "governor"))
+
+  (class :professional-technical-services/RegulatoryAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:professional-technical-services/DomainGovernedArtifact])
+    (:primary-key :professional-technical-services/entityId)
+    (:required [:professional-technical-services/entityId :professional-technical-services/jurisdictionCode :professional-technical-services/assessmentResult :professional-technical-services/riskScore :professional-technical-services/assessedAt])
+    (:invariant "A CredentialRecord must have isVerified=true and expiryDate in the future at the time of attestation issuance.")
+    (:meaning "invariant"))
+
+  (class :professional-technical-services/CredentialRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:professional-technical-services/DomainGovernedArtifact])
+    (:primary-key :professional-technical-services/entityId)
+    (:required [:professional-technical-services/entityId :professional-technical-services/credentialType :professional-technical-services/issuingAuthority :professional-technical-services/expiryDate :professional-technical-services/isVerified])
+    (:invariant "No DeliverableAttestation may be issued unless the associated RegulatoryAssessment result is 'approved' or 'conditional' with all conditions")
+    (:meaning "gate"))
+
+  (class :professional-technical-services/ChainOfTitleRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:professional-technical-services/DomainGovernedArtifact])
+    (:primary-key :professional-technical-services/entityId)
+    (:required [:professional-technical-services/entityId :professional-technical-services/titleHolderName :professional-technical-services/transferCount :professional-technical-services/screeningCompletedAt :professional-technical-services/hasEncumbrance])
+    (:invariant "A ChainOfTitleRecord must have hasEncumbrance=false or all encumbrances explicitly disclosed and cleared before attestation.")
+    (:meaning "invariant"))
+
+  (class :professional-technical-services/DeliverableAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:professional-technical-services/DomainGovernedArtifact])
+    (:primary-key :professional-technical-services/entityId)
+    (:required [:professional-technical-services/entityId :professional-technical-services/deliverableDescription :professional-technical-services/attestationLevel :professional-technical-services/issuedAt :professional-technical-services/isValid])
+    (:invariant "Every OperatorProfile must hold at least one verified CredentialRecord before being assigned to an active EngagementIntake.")
+    (:meaning "role"))
+
+  (class :professional-technical-services/OperatorProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:professional-technical-services/DomainGovernedArtifact])
+    (:primary-key :professional-technical-services/entityId)
+    (:required [:professional-technical-services/entityId :professional-technical-services/operatorName :professional-technical-services/licenseNumber :professional-technical-services/yearsOfPractice :professional-technical-services/registeredAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Profile of a licensed professional operator authorized to perform services under ISIC 7490 engagements."))
+
+  (relation :professional-technical-services/engagementHasAssessment
+    (:from :professional-technical-services/EngagementIntake)
+    (:to :professional-technical-services/RegulatoryAssessment)
+    (:foreign-key :professional-technical-services/entityId))
+
+  (relation :professional-technical-services/engagementHasCredential
+    (:from :professional-technical-services/EngagementIntake)
+    (:to :professional-technical-services/CredentialRecord)
+    (:foreign-key :professional-technical-services/entityId))
+
+  (relation :professional-technical-services/engagementHasTitleRecord
+    (:from :professional-technical-services/EngagementIntake)
+    (:to :professional-technical-services/ChainOfTitleRecord)
+    (:foreign-key :professional-technical-services/entityId))
+
+  (relation :professional-technical-services/engagementHasAttestation
+    (:from :professional-technical-services/EngagementIntake)
+    (:to :professional-technical-services/DeliverableAttestation)
+    (:foreign-key :professional-technical-services/entityId))
+
+  (relation :professional-technical-services/operatorHoldsCredential
+    (:from :professional-technical-services/OperatorProfile)
+    (:to :professional-technical-services/CredentialRecord)
+    (:foreign-key :professional-technical-services/entityId))
+
+  (action :professional-technical-services/submit-engagement-intake
+    (:target :professional-technical-services/EngagementIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new engagement intake record for a professional-services request under ISIC 7490."))
+
+  (action :professional-technical-services/conduct-regulatory-assessment
+    (:target :professional-technical-services/RegulatoryAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates or completes a per-jurisdiction regulatory assessment for an engagement."))
+
+  (action :professional-technical-services/verify-professional-credential
+    (:target :professional-technical-services/CredentialRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers verification of a professional credential against the issuing authority."))
+
+  (action :professional-technical-services/screen-chain-of-title
+    (:target :professional-technical-services/ChainOfTitleRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates chain-of-title screening for intellectual property or deliverables in an engagement."))
+
+  (action :professional-technical-services/issue-deliverable-attestation
+    (:target :professional-technical-services/DeliverableAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a formal attestation certifying a professional deliverable meets required standards."))
+
+  (action :professional-technical-services/register-operator-profile
+    (:target :professional-technical-services/OperatorProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new licensed professional operator in the system for ISIC 7490 service delivery."))
+
+)
