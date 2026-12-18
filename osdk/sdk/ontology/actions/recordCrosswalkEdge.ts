@@ -8,13 +8,19 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace issueDeliverableAttestation {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    attestationLevel: {
-      displayName: 'AttestationLevel';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -23,8 +29,8 @@ export namespace issueDeliverableAttestation {
       nullable: false;
       type: 'timestamp';
     };
-    deliverableDescription: {
-      displayName: 'DeliverableDescription';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -34,12 +40,6 @@ export namespace issueDeliverableAttestation {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,17 +53,35 @@ export namespace issueDeliverableAttestation {
       nullable: false;
       type: 'string';
     };
-    issuedAt: {
-      displayName: 'IssuedAt';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
-    isValid: {
-      displayName: 'IsValid';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,26 +98,32 @@ export namespace issueDeliverableAttestation {
   };
 
   /**
-   * Issues a formal attestation certifying a professional deliverable meets required standards.
+   * Record a verified crosswalk edge from ISIC-7490.
    */
   export interface Params {
-    readonly attestationLevel: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly deliverableDescription: ActionParam.PrimitiveType<'string'>;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly issuedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly isValid?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,67 +133,70 @@ export namespace issueDeliverableAttestation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Issues a formal attestation certifying a professional deliverable meets required standards.
+     * Record a verified crosswalk edge from ISIC-7490.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: issueDeliverableAttestation.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<issueDeliverableAttestation.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Issues a formal attestation certifying a professional deliverable meets required standards.
+ * Record a verified crosswalk edge from ISIC-7490.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} attestationLevel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} deliverableDescription
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} issuedAt
- * @param {ActionParam.PrimitiveType<"boolean">} [isValid]
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface issueDeliverableAttestation extends ActionDefinition<issueDeliverableAttestation.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'issueDeliverableAttestation';
-    description: 'Issues a formal attestation certifying a professional deliverable meets required standards.';
-    displayName: 'Issue Deliverable Attestation';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISIC-7490.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      DeliverableAttestation: {
+      Isic7490CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: issueDeliverableAttestation.ParamsDefinition;
-    rid: 'ri.action.issue-deliverable-attestation';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'issue-deliverable-attestation';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: issueDeliverableAttestation.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'issueDeliverableAttestation';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'issue-deliverable-attestation';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const issueDeliverableAttestation: issueDeliverableAttestation = {
-  apiName: 'issueDeliverableAttestation',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'issue-deliverable-attestation',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };
